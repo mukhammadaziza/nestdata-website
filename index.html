@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Enterprise IT Solutions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+
+  <style>
+    * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ===== Global animated background ===== */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Keep content above background */
+section, header, footer {
+  position: relative;
+  z-index: 1;
+}
+
+
+    html { scroll-behavior: smooth; }
+
+    body { font-family: Inter, sans-serif; }
+
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .scroll-animate {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.9s ease;
+    }
+
+    @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+    }
+
+    .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradientMove 18s ease infinite;
+    }
+
+    @keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 20s linear infinite;
+}
+
+.service-card {
+  perspective: 1000px;
+}
+
+.card-inner {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 28px;
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x,50%) var(--y,50%),
+              rgba(168,85,247,0.25),
+              transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.service-card:hover .card-inner::before {
+  opacity: 1;
+}
+
+.card-inner h3 {
+  font-size: 1.1rem;
+  margin-top: 12px;
+}
+
+.card-inner p {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-top: 8px;
+}
+
+.icon {
+  font-size: 1.8rem;
+}
+
+
+.client-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: #94a3b8;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  filter: grayscale(100%);
+  transition: all 0.4s ease;
+}
+
+.client-logo:hover {
+  filter: grayscale(0%);
+  color: #e5e7eb;
+  border-color: rgba(168,85,247,0.5);
+}
+
+/* ===== Client logos ===== */
+.client-logo {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: #94a3b8;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  filter: grayscale(100%);
+  transition: all 0.4s ease;
+}
+
+.client-logo:hover {
+  filter: grayscale(0);
+  color: #e5e7eb;
+  border-color: rgba(168,85,247,0.5);
+}
+
+/* ===== Testimonials ===== */
+.testimonial-wrapper {
+  position: relative;
+  min-height: 160px;
+}
+
+.testimonial {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all 0.6s ease;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #e5e7eb;
+}
+
+.testimonial.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.testimonial span {
+  display: block;
+  margin-top: 18px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+/* ===== Dots ===== */
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #475569;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.dot.active {
+  background: #a855f7;
+}
+
+/* ===== Portfolio cards ===== */
+.portfolio-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(168,85,247,0.6);
+}
+
+/* Abstract visual */
+.portfolio-visual {
+  height: 140px;
+  background: linear-gradient(135deg, rgba(168,85,247,0.35), rgba(34,211,238,0.25));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  letter-spacing: .15em;
+  color: #020617;
+}
+
+.portfolio-visual span {
+  background: rgba(255,255,255,0.85);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: .7rem;
+}
+
+/* Variants */
+.portfolio-visual.accent-2 {
+  background: linear-gradient(135deg, rgba(34,197,94,0.35), rgba(16,185,129,0.25));
+}
+.portfolio-visual.accent-3 {
+  background: linear-gradient(135deg, rgba(14,165,233,0.35), rgba(99,102,241,0.25));
+}
+
+/* Content */
+.portfolio-content {
+  padding: 26px;
+}
+
+.portfolio-content h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.portfolio-content p {
+  font-size: .9rem;
+  color: #cbd5f5;
+  margin-bottom: 14px;
+}
+
+.portfolio-content ul {
+  font-size: .8rem;
+  color: #94a3b8;
+  list-style: none;
+  padding-left: 0;
+}
+
+.portfolio-content li {
+  margin-bottom: 6px;
+}
+
+/* About company abstract bars (dark theme) */
+.about-bar {
+  width: 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(168,85,247,0.9),
+    rgba(34,211,238,0.9)
+  );
+  border-radius: 8px;
+  box-shadow: 0 0 24px rgba(168,85,247,0.45);
+  animation: aboutFloat 6s ease-in-out infinite;
+}
+
+.about-bar:nth-child(2) { animation-delay: .3s; }
+.about-bar:nth-child(3) { animation-delay: .6s; }
+.about-bar:nth-child(4) { animation-delay: .9s; }
+.about-bar:nth-child(5) { animation-delay: 1.2s; }
+.about-bar:nth-child(6) { animation-delay: 1.5s; }
+.about-bar:nth-child(7) { animation-delay: 1.8s; }
+
+@keyframes aboutFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ===== Logo carousel ===== */
+.logo-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-top: 40px;
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: scrollLogos 40s linear infinite;
+}
+
+.logo-carousel:hover .logo-track {
+  animation-play-state: paused;
+}
+
+/* Logo item */
+.logo-item {
+  flex: 0 0 auto;
+  width: 220px;
+  height: 120px;
+  margin: 0 20px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+}
+
+.logo-item img {
+  max-width: 140px;
+  max-height: 60px;
+  filter: grayscale(100%) brightness(0.9);
+  opacity: 0.8;
+  transition: all 0.4s ease;
+}
+
+/* Hover effect */
+.logo-item:hover {
+  border-color: rgba(168,85,247,0.6);
+  background: rgba(168,85,247,0.05);
+}
+
+.logo-item:hover img {
+  filter: grayscale(0%) brightness(1);
+  opacity: 1;
+}
+
+/* Infinite scroll animation */
+@keyframes scrollLogos {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* About company capability blocks */
+.about-capability {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.04),
+    rgba(255,255,255,0)
+  );
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.4s ease;
+}
+
+.about-capability span {
+  display: block;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: #a855f7;
+  margin-bottom: 6px;
+}
+
+.about-capability p {
+  font-size: 0.9rem;
+  color: #cbd5f5;
+}
+
+.about-capability:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168,85,247,0.6);
+  background: rgba(168,85,247,0.05);
+}
+
+.service-marker {
+  width: 28px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg,#a855f7,#22d3ee);
+  margin-bottom: 16px;
+}
+
+
+@media (max-width: 768px) {
+  .logo-item {
+    width: 180px;
+    height: 100px;
+  }
+
+  .logo-item img {
+    max-width: 120px;
+    max-height: 50px;
+  }
+}
+
+
+.logo-item {
+  flex: 0 0 auto;
+  width: 260px;
+  height: 120px;
+
+  background: rgba(255, 255, 255, 0.12);   /* LIGHT */
+  backdrop-filter: blur(6px);
+
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 18px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.4s ease;
+}
+
+
+
+.logo-item {
+  background: rgba(56, 71, 82, 0.9); /* slate-800-ish */
+  border: 1px solid rgba(255,255,255,0.3);
+}
+
+.logo-item img {
+  filter: none;
+  opacity: 1;
+}
+
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes floatMedium {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes floatFast {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-26px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: floatMedium 6s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: floatFast 5s ease-in-out infinite;
+}
+
+
+/* Base star */
+.star {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.8;
+  filter: blur(1px);
+  animation: floatStar linear infinite;
+}
+
+/* Colors */
+.star-purple { background: rgb(168, 85, 247); }
+.star-cyan   { background: rgb(34, 211, 238); }
+.star-indigo { background: rgb(99, 102, 241); }
+
+/* Random placement + speed */
+.star:nth-child(1)  { top: 15%; left: 20%; animation-duration: 12s; }
+.star:nth-child(2)  { top: 30%; left: 60%; animation-duration: 18s; }
+.star:nth-child(3)  { top: 55%; left: 40%; animation-duration: 15s; }
+.star:nth-child(4)  { top: 70%; left: 15%; animation-duration: 22s; }
+
+.star:nth-child(5)  { top: 20%; left: 75%; animation-duration: 14s; }
+.star:nth-child(6)  { top: 45%; left: 85%; animation-duration: 20s; }
+.star:nth-child(7)  { top: 65%; left: 55%; animation-duration: 17s; }
+
+.star:nth-child(8)  { top: 80%; left: 35%; animation-duration: 24s; }
+.star:nth-child(9)  { top: 35%; left: 10%; animation-duration: 19s; }
+.star:nth-child(10) { top: 10%; left: 50%; animation-duration: 21s; }
+
+/* Floating animation */
+@keyframes floatStar {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.4;
+  }
+}
+
+  </style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 antialiased">
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAVBAR -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+    <!-- LOGO -->
+    <div class="font-bold text-lg">
+      <a href="#home">NestDataGroup</a>
+    </div>
+
+    <!-- DESKTOP NAV -->
+    <div class="hidden md:flex items-center gap-6">
+
+      <nav class="flex gap-8 text-sm text-slate-300 items-center">
+        <a href="#home" class="hover:text-white transition">Home</a>
+        <a href="#services" class="hover:text-white transition">Services</a>
+        <a href="#about-company" class="hover:text-white transition">Company</a>
+        <a href="#portfolio" class="hover:text-white transition">Portfolio</a>
+        <a href="#partners" class="hover:text-white transition">Partners</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+
+      <!-- LANGUAGE SWITCHER (DESKTOP) -->
+      <div class="relative">
+        <button id="langToggle"
+          class="flex items-center gap-1 text-sm text-slate-300 hover:text-white transition">
+          EN
+          <svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <div id="langMenu"
+          class="absolute right-0 mt-2 w-20 rounded-lg bg-slate-900 border border-slate-800
+                 shadow-lg hidden overflow-hidden">
+          <button class="lang-option w-full px-4 py-2 text-left text-sm hover:bg-slate-800">EN</button>
+          <button class="lang-option w-full px-4 py-2 text-left text-sm hover:bg-slate-800">RU</button>
+          <button class="lang-option w-full px-4 py-2 text-left text-sm hover:bg-slate-800">UZ</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MOBILE BUTTON -->
+    <button id="menuToggle"
+      class="md:hidden text-slate-300 hover:text-white transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2"
+           viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div id="mobileMenu"
+    class="hidden md:hidden bg-slate-950 border-t border-slate-800">
+
+    <nav class="px-6 py-6 flex flex-col gap-5 text-sm text-slate-300">
+      <a href="#home" class="hover:text-white">Home</a>
+      <a href="#services" class="hover:text-white">Services</a>
+      <a href="#about-company" class="hover:text-white">Company</a>
+      <a href="#portfolio" class="hover:text-white">Portfolio</a>
+      <a href="#partners" class="hover:text-white">Partners</a>
+      <a href="#contact" class="hover:text-white">Contact</a>
+
+      <!-- LANGUAGE SWITCHER (MOBILE) -->
+      <div class="pt-4 border-t border-slate-800">
+        <div class="flex gap-4">
+          <button class="lang-option-mobile text-slate-300 hover:text-white">EN</button>
+          <button class="lang-option-mobile text-slate-300 hover:text-white">RU</button>
+          <button class="lang-option-mobile text-slate-300 hover:text-white">UZ</button>
+        </div>
+      </div>
+    </nav>
+
+  </div>
+</header>
+
+
+<!-- HERO -->
+<section id="home" class="relative min-h-screen overflow-hidden pt-32">
+
+  <!-- Background layers -->
+  <div class="absolute inset-0 bg-gradient-to-br from-[#0b0f2a] via-[#090c1f] to-black"></div>
+
+  <!-- Subtle grid -->
+  <div class="absolute inset-0 opacity-20"
+       style="background-image:
+       linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+       linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+       background-size: 60px 60px;">
+  </div>
+
+  <!-- Floating glow orbs -->
+  <div class="absolute -top-32 -left-32 w-[500px] h-[500px] bg-purple-600/30 rounded-full blur-3xl animate-pulse"></div>
+  <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-cyan-500/20 rounded-full blur-3xl"></div>
+
+  <!-- Content -->
+  <div class="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+
+    <!-- LEFT CONTENT -->
+    <div class="scroll-animate">
+      <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+    Enterprise <br>
+    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+      IT Solutions
+    </span><br>
+    & Digital Engineering
+  </h1>
+
+      <p class="mt-6 text-lg text-slate-300 max-w-xl">
+    We design, build, and scale secure enterprise systems, cloud platforms,
+    and business-critical software that support long-term growth
+    and operational excellence.
+  </p>
+
+      <div class="mt-10 flex gap-4">
+        <a href="#contact"
+   class="px-6 py-3 md:px-8 md:py-4 rounded-full bg-gradient-to-r from-purple-500 to-cyan-400
+          text-slate-900 text-sm md:text-base font-semibold transition hover:opacity-90">
+
+          Get Started
+        </a>
+
+        <a href="#services"
+   class="px-6 py-3 md:px-8 md:py-4 rounded-full border border-slate-600
+          text-slate-300 text-sm md:text-base hover:border-white transition">
+
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT VISUAL (AI CORE) -->
+    <div class="relative hidden md:flex items-center justify-center scroll-animate">
+
+      
+      <div class="absolute w-[380px] h-[380px] rounded-full
+                  bg-gradient-to-tr from-purple-500/30 to-cyan-400/30
+                  blur-2xl animate-pulse"></div>
+
+      
+      <div class="relative w-[260px] h-[260px] rounded-full
+                  bg-gradient-to-br from-slate-900 to-black
+                  border border-slate-700 flex items-center justify-center">
+
+        <div class="w-40 h-40 rounded-full
+                    bg-gradient-to-tr from-purple-500 to-cyan-400
+                    animate-spin-slow"></div>
+
+        <div class="absolute w-24 h-24 rounded-full bg-black"></div>
+      </div>
+
+    </div>
+
+    <!-- <div class="relative hidden md:flex items-center justify-center scroll-animate">
+
+
+        <div class="absolute w-[420px] h-[420px] rounded-full
+                    bg-gradient-to-tr from-indigo-500/20 to-cyan-400/20
+                    blur-3xl"></div>
+
+
+        <div class="relative w-[280px] h-[280px] rounded-2xl
+                    bg-gradient-to-br from-slate-900 to-black
+                    border border-slate-700 flex items-center justify-center">
+
+
+          <div class="absolute w-[220px] h-[220px] rounded-full
+                      border border-dashed border-slate-600
+                      animate-spin-slow"></div>
+
+
+          <div class="absolute w-3 h-3 bg-cyan-400 rounded-full top-6 left-10"></div>
+          <div class="absolute w-3 h-3 bg-purple-500 rounded-full bottom-10 right-14"></div>
+          <div class="absolute w-3 h-3 bg-indigo-400 rounded-full top-14 right-10"></div>
+
+
+          <div class="w-28 h-28 rounded-xl
+                      bg-gradient-to-tr from-purple-500 to-cyan-400
+                      flex items-center justify-center shadow-xl">
+
+            <div class="w-16 h-16 rounded-lg bg-slate-950"></div>
+          </div>
+
+        </div>
+      </div> -->
+
+      <!-- <div class="relative hidden md:flex items-center justify-center scroll-animate">
+
+
+  <div class="absolute w-[560px] h-[560px] rounded-full
+              bg-gradient-to-tr from-indigo-500/25 to-cyan-400/25
+              blur-3xl"></div>
+
+
+  <div class="relative w-[460px] h-[380px] flex items-center justify-center">
+
+ 
+    <div class="absolute w-[360px] h-[220px] rounded-3xl
+                bg-gradient-to-br from-slate-900 to-slate-950
+                border border-slate-700
+                animate-float-slow"></div>
+
+
+    <div class="absolute w-[300px] h-[190px] rounded-3xl
+                bg-gradient-to-br from-slate-800 to-slate-900
+                border border-slate-600
+                animate-float-medium"></div>
+
+
+    <div class="absolute w-[240px] h-[150px] rounded-2xl
+                bg-gradient-to-tr from-purple-500 to-cyan-400
+                shadow-2xl
+                animate-float-fast"></div>
+
+    <span class="absolute w-4 h-4 bg-cyan-400 rounded-full
+                 top-14 left-24 animate-pulse"></span>
+    <span class="absolute w-3.5 h-3.5 bg-purple-400 rounded-full
+                 bottom-20 right-28 animate-pulse"></span>
+    <span class="absolute w-3 h-3 bg-indigo-400 rounded-full
+                 top-24 right-20 animate-pulse"></span>
+
+  </div>
+</div> -->
+
+
+  </div>
+</section>
+
+
+
+<!-- SERVICES -->
+<section id="services" class="relative py-32 overflow-hidden border-t border-slate-800">
+
+  <!-- Background -->
+  <div class="absolute inset-0 bg-gradient-to-b from-[#0b0f2a] via-[#090c1f] to-black"></div>
+
+  <!-- Subtle floating dots -->
+  <!-- <div class="absolute inset-0 pointer-events-none">
+    <span class="absolute top-24 left-1/4 w-2 h-2 bg-purple-500 rounded-full blur-sm"></span>
+    <span class="absolute top-44 right-1/3 w-2 h-2 bg-cyan-400 rounded-full blur-sm"></span>
+    <span class="absolute bottom-36 left-1/2 w-2 h-2 bg-indigo-500 rounded-full blur-sm"></span>
+  </div> -->
+
+  <div class="absolute inset-0 pointer-events-none overflow-hidden starfield">
+  <!-- Purple stars -->
+  <span class="star star-purple"></span>
+  <span class="star star-purple"></span>
+  <span class="star star-purple"></span>
+  <span class="star star-purple"></span>
+
+  <!-- Cyan stars -->
+  <span class="star star-cyan"></span>
+  <span class="star star-cyan"></span>
+  <span class="star star-cyan"></span>
+
+  <!-- Indigo stars -->
+  <span class="star star-indigo"></span>
+  <span class="star star-indigo"></span>
+  <span class="star star-indigo"></span>
+</div>
+
+
+  <div class="relative max-w-7xl mx-auto px-6">
+
+    <!-- Title -->
+    <div class="text-center mb-20 scroll-animate">
+      <h2 class="text-4xl md:text-5xl font-bold">
+        Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+          Services
+        </span>
+      </h2>
+      <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
+        Enterprise-grade engineering services designed to build, scale,
+        and modernize complex digital systems.
+      </p>
+    </div>
+
+    <!-- Services Grid -->
+    <div class="grid md:grid-cols-4 gap-8">
+
+      <div class="service-card scroll-animate">
+        <div class="card-inner">
+          <div class="service-marker"></div>
+          <h3>Automation Systems</h3>
+          <p>Workflow and process automation for large-scale enterprise environments.</p>
+        </div>
+      </div>
+
+      <div class="service-card scroll-animate">
+        <div class="card-inner">
+          <div class="service-marker"></div>
+          <h3>Machine Learning</h3>
+          <p>Predictive and intelligent systems built for production workloads.</p>
+        </div>
+      </div>
+
+      <div class="service-card scroll-animate">
+        <div class="card-inner">
+          <div class="service-marker"></div>
+          <h3>Cloud Platforms</h3>
+          <p>Cloud-native architectures optimized for scalability and resilience.</p>
+        </div>
+      </div>
+
+      <div class="service-card scroll-animate">
+        <div class="card-inner">
+          <div class="service-marker"></div>
+          <h3>Enterprise Security</h3>
+          <p>Security, compliance, and data protection by design.</p>
+        </div>
+      </div>
+
+      <div class="service-card scroll-animate">
+        <div class="card-inner">
+          <div class="service-marker"></div>
+          <h3>Backend Engineering</h3>
+          <p>High-performance backend systems for mission-critical platforms.</p>
+        </div>
+      </div>
+
+      <div class="service-card scroll-animate">
+        <div class="card-inner">
+          <div class="service-marker"></div>
+          <h3>System Architecture</h3>
+          <p>Enterprise-grade architecture for long-term platform evolution.</p>
+        </div>
+      </div>
+
+      <div class="service-card scroll-animate">
+        <div class="card-inner">
+          <div class="service-marker"></div>
+          <h3>Data Platforms</h3>
+          <p>Reliable data pipelines, analytics, and AI-ready infrastructures.</p>
+        </div>
+      </div>
+
+      <div class="service-card scroll-animate">
+        <div class="card-inner">
+          <div class="service-marker"></div>
+          <h3>24/7 Support</h3>
+          <p>Enterprise-level support with predictable response times.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT COMPANY (MERGED & SUPPORTIVE) -->
+<section id="about-company"
+  class="relative py-20 bg-slate-950 border-t border-slate-800 overflow-hidden">
+
+  <!-- Subtle glow -->
+  <div class="absolute -top-40 right-0 w-[420px] h-[420px] bg-purple-500/10 rounded-full blur-3xl"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-20 items-start">
+
+    <!-- SECTION HEADER (FULL WIDTH, CENTERED) -->
+    <div class="md:col-span-2 text-center mb-6 scroll-animate">
+      <h2 class="text-4xl md:text-5xl font-bold">
+        About
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+          Company
+        </span>
+      </h2>
+    </div>
+
+    <!-- LEFT: ABOUT TEXT -->
+    <div class="scroll-animate">
+      <p class="text-lg leading-relaxed text-slate-300 mb-6">
+        We are an enterprise IT solutions company focused on building
+        scalable digital systems that support long-term business growth.
+      </p>
+
+      <p class="text-slate-400 leading-relaxed mb-10">
+        Our teams specialize in backend engineering, cloud-native platforms,
+        and AI-driven systems. We combine strong technical expertise with
+        predictable delivery to support mission-critical initiatives.
+      </p>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 gap-8">
+        <div>
+          <div class="text-3xl font-bold">10+</div>
+          <div class="text-sm text-slate-400 mt-1">Years experience</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold">150+</div>
+          <div class="text-sm text-slate-400 mt-1">Projects delivered</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold">12</div>
+          <div class="text-sm text-slate-400 mt-1">Countries</div>
+        </div>
+        <div>
+          <div class="text-3xl font-bold">500+</div>
+          <div class="text-sm text-slate-400 mt-1">Engineers & experts</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: HOW WE WORK -->
+    <div class="scroll-animate">
+      <div class="border border-slate-800 rounded-2xl p-10 bg-slate-900/60 backdrop-blur">
+
+        <h3 class="text-xl font-semibold mb-6 text-slate-200">
+          How We Work
+        </h3>
+
+        <ul class="space-y-4 text-slate-400 text-sm leading-relaxed">
+          <li>
+            <strong class="text-slate-200">Enterprise-first mindset</strong><br>
+            Systems designed for scale, security, and longevity.
+          </li>
+
+          <li>
+            <strong class="text-slate-200">Strong engineering culture</strong><br>
+            Experienced teams with deep backend and cloud expertise.
+          </li>
+
+          <li>
+            <strong class="text-slate-200">Predictable delivery</strong><br>
+            Transparent processes and reliable execution.
+          </li>
+
+          <li>
+            <strong class="text-slate-200">Long-term partnership</strong><br>
+            We evolve platforms together with our clients.
+          </li>
+        </ul>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="relative py-20 bg-slate-950 border-t border-slate-800">
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="absolute inset-0 pointer-events-none overflow-hidden starfield">
+  <!-- Purple stars -->
+  <span class="star star-purple"></span>
+  <span class="star star-purple"></span>
+  <span class="star star-purple"></span>
+  <span class="star star-purple"></span>
+
+  <!-- Cyan stars -->
+  <span class="star star-cyan"></span>
+  <span class="star star-cyan"></span>
+  <span class="star star-cyan"></span>
+
+  <!-- Indigo stars -->
+  <span class="star star-indigo"></span>
+  <span class="star star-indigo"></span>
+  <span class="star star-indigo"></span>
+</div>
+
+    <!-- SECTION HEADER (CENTERED) -->
+    <div class="text-center mb-6 scroll-animate">
+      <h2 class="text-4xl md:text-5xl font-bold">
+        Selected
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+          Projects
+        </span>
+      </h2>
+      <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
+        A snapshot of enterprise platforms and systems we’ve designed,
+        built, and scaled for our clients.
+      </p>
+    </div>
+
+    <!-- Portfolio grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+
+      <!-- PROJECT -->
+      <div class="portfolio-card scroll-animate">
+        <div class="portfolio-visual">
+          <span>AI PLATFORM</span>
+        </div>
+        <div class="portfolio-content">
+          <h3>Enterprise AI Platform</h3>
+          <p>
+            Designed and implemented a scalable AI platform processing
+            millions of events daily with real-time analytics.
+          </p>
+          <ul>
+            <li>Cloud-native architecture</li>
+            <li>High-availability backend</li>
+            <li>Security & compliance ready</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PROJECT -->
+      <div class="portfolio-card scroll-animate">
+        <div class="portfolio-visual accent-2">
+          <span>SAAS CORE</span>
+        </div>
+        <div class="portfolio-content">
+          <h3>SaaS Core System</h3>
+          <p>
+            Built a multi-tenant SaaS backend supporting global enterprise customers
+            with predictable performance.
+          </p>
+          <ul>
+            <li>Multi-tenant design</li>
+            <li>API-first approach</li>
+            <li>Scalable data layer</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PROJECT -->
+      <div class="portfolio-card scroll-animate">
+        <div class="portfolio-visual accent-3">
+          <span>CLOUD MIGRATION</span>
+        </div>
+        <div class="portfolio-content">
+          <h3>Cloud Transformation</h3>
+          <p>
+            Migrated legacy enterprise systems to a modern cloud-native
+            infrastructure with zero downtime.
+          </p>
+          <ul>
+            <li>Legacy modernization</li>
+            <li>DevOps & automation</li>
+            <li>Improved system resilience</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- CLIENTS -->
+<section id="partners"
+  class="relative py-20 bg-slate-950 border-t border-slate-800 overflow-hidden">
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- SECTION HEADER -->
+    <div class="text-center mb-16 scroll-animate">
+      <h2 class="text-4xl md:text-5xl font-bold">
+        Companies We
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+          Work With
+        </span>
+      </h2>
+      <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
+        Trusted by enterprises, SaaS companies, and technology leaders across industries.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- LOGO CAROUSEL -->
+  <div class="logo-carousel mb-24">
+  <div id="logoTrack" class="logo-track">
+    <div class="logo-item">
+      <img src="ucell.svg" alt="Ucell">
+    </div>
+    <div class="logo-item">
+      <img src="ucell.svg" alt="Ucell">
+    </div>
+  </div>
+</div>
+
+
+  <!-- TESTIMONIALS -->
+  <div class="relative max-w-4xl mx-auto px-6 text-center scroll-animate">
+
+    <!-- Testimonial wrapper -->
+    <div class="testimonial-wrapper">
+
+      <div class="testimonial active">
+        “NestDataGroup delivered a highly reliable AI platform that scaled
+        seamlessly with our enterprise workloads.”
+        <span>— CTO, Global SaaS Company</span>
+      </div>
+
+      <div class="testimonial">
+        “Their engineering discipline and predictable delivery made them
+        a long-term technology partner for us.”
+        <span>— VP Engineering, FinTech Enterprise</span>
+      </div>
+
+      <div class="testimonial">
+        “From cloud architecture to backend systems, the quality exceeded
+        enterprise expectations.”
+        <span>— Head of Technology, Fortune 500 Partner</span>
+      </div>
+
+    </div>
+
+    <!-- Dots -->
+    <div class="flex justify-center gap-3 mt-10">
+      <button class="dot active"></button>
+      <button class="dot"></button>
+      <button class="dot"></button>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+<!-- CONTACT -->
+<section id="contact" class="bg-indigo-600/10 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-6 py-28 text-center scroll-animate">
+    <h2 class="text-4xl mb-6">Let’s Build Something Great</h2>
+    <p class="text-slate-300 mb-10">Tell us about your project.</p>
+    <a href="mailto:contact@yourcompany.com"
+       class="px-10 py-4 bg-indigo-600 rounded-lg font-semibold hover:scale-105 transition">
+      Contact Us
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative bg-slate-950 border-t border-slate-800">
+<div class="absolute inset-0 pointer-events-none overflow-hidden starfield">
+  <!-- Purple stars -->
+  <span class="star star-purple"></span>
+  <span class="star star-purple"></span>
+  <span class="star star-purple"></span>
+  <span class="star star-purple"></span>
+
+  <!-- Cyan stars -->
+  <span class="star star-cyan"></span>
+  <span class="star star-cyan"></span>
+  <span class="star star-cyan"></span>
+
+  <!-- Indigo stars -->
+  <span class="star star-indigo"></span>
+  <span class="star star-indigo"></span>
+  <span class="star star-indigo"></span>
+</div>
+  <div class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-4 gap-12">
+
+    <!-- COMPANY -->
+    <div class="scroll-animate">
+      <h4 class="text-lg font-semibold mb-4">NestDataGroup</h4>
+      <p class="text-slate-400 text-sm leading-relaxed">
+        Enterprise IT & AI solutions company delivering
+        scalable platforms, backend systems, and cloud-native architectures.
+      </p>
+    </div>
+
+    <!-- ADDRESSES -->
+    <div class="scroll-animate">
+      <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider text-slate-300">
+        Offices
+      </h4>
+      <ul class="space-y-3 text-sm text-slate-400">
+        <li>
+          <strong class="text-slate-200">Tashkent</strong><br>
+          Amir Temur Avenue 107B<br>
+          Tashkent, Uzbekistan
+        </li>
+        <li>
+          <strong class="text-slate-200">Fergana</strong><br>
+          Mustaqillik 17<br>
+          Fergana, Uzbekistan
+        </li>
+      </ul>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="scroll-animate">
+      <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider text-slate-300">
+        Contact
+      </h4>
+      <ul class="space-y-3 text-sm text-slate-400">
+        <li>
+          📧 <a href="mailto:contact@yourcompany.com"
+               class="hover:text-white transition">
+            nestdatagroup@yourcompany.com
+          </a>
+        </li>
+        <li>
+          ☎️ <a href="tel:+998902177080"
+               class="hover:text-white transition">
+            +998 33 217 70 80
+          </a>
+        </li>
+        <li>
+          ☎️ <a href="tel:+998901112233"
+               class="hover:text-white transition">
+            +998 90 111 22 33
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- SOCIAL -->
+    <div class="scroll-animate">
+      <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider text-slate-300">
+        Follow Us
+      </h4>
+      <div class="flex flex-col gap-3 text-sm text-slate-400">
+        <a href="#" class="hover:text-white transition">LinkedIn</a>
+        <a href="#" class="hover:text-white transition">Twitter / X</a>
+        <a href="#" class="hover:text-white transition">GitHub</a>
+        <a href="#" class="hover:text-white transition">Dribbble</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 py-6 text-center text-xs text-slate-500">
+      © 2026 Nest Data Group. All rights reserved.
+    </div>
+  </div>
+
+</footer>
+
+
+<!-- STARFIELD + SCROLL ANIMATIONS -->
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('opacity-100','translate-y-0');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.scroll-animate').forEach(el => observer.observe(el));
+
+  const canvas = document.getElementById("stars");
+  const ctx = canvas.getContext("2d");
+  let stars = [];
+  let mouse = { x: 0, y: 0 };
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  for (let i = 0; i < 120; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.5 + 0.5
+    });
+  }
+
+  document.addEventListener("mousemove", e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+
+  function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(s => {
+      s.x += (mouse.x - canvas.width/2) * 0.00002;
+      s.y += (mouse.y - canvas.height/2) * 0.00002;
+      ctx.fillStyle = "rgba(255,255,255,0.7)";
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+</script>
+
+<script>
+  const testimonials = document.querySelectorAll('.testimonial');
+  const dots = document.querySelectorAll('.dot');
+  let current = 0;
+
+  function showTestimonial(index) {
+    testimonials.forEach((t, i) =>
+      t.classList.toggle('active', i === index)
+    );
+    dots.forEach((d, i) =>
+      d.classList.toggle('active', i === index)
+    );
+    current = index;
+  }
+
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => showTestimonial(i));
+  });
+
+  setInterval(() => {
+    showTestimonial((current + 1) % testimonials.length);
+  }, 5000);
+</script>
+
+<script>
+  const toggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+
+  // Load saved theme
+  if (localStorage.theme === 'light') {
+    root.classList.add('light');
+    toggle.textContent = '☀️';
+  }
+
+  toggle.addEventListener('click', () => {
+    root.classList.toggle('light');
+
+    const isLight = root.classList.contains('light');
+    toggle.textContent = isLight ? '☀️' : '🌙';
+    localStorage.theme = isLight ? 'light' : 'dark';
+  });
+</script>
+
+
+<script>
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+let w, h;
+let particles = [];
+const particleCount = 90;
+const mouse = { x: 0, y: 0 };
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* Create particles */
+for (let i = 0; i < particleCount; i++) {
+  particles.push({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 1.6 + 0.4
+  });
+}
+
+document.addEventListener('mousemove', e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+});
+
+function draw() {
+  ctx.clearRect(0, 0, w, h);
+
+  particles.forEach((p, i) => {
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (p.x < 0 || p.x > w) p.vx *= -1;
+    if (p.y < 0 || p.y > h) p.vy *= -1;
+
+    /* Draw particle */
+    ctx.fillStyle = 'rgba(168,85,247,0.6)';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* Connect nearby particles */
+    for (let j = i + 1; j < particles.length; j++) {
+      const q = particles[j];
+      const dx = p.x - q.x;
+      const dy = p.y - q.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      if (dist < 120) {
+        ctx.strokeStyle = `rgba(34,211,238,${1 - dist / 120})`;
+        ctx.lineWidth = 0.4;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.stroke();
+      }
+    }
+  });
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+<script>
+  // Desktop language switcher
+  const langToggle = document.getElementById('langToggle');
+  const langMenu = document.getElementById('langMenu');
+  const langOptions = document.querySelectorAll('.lang-option');
+
+  langToggle.addEventListener('click', () => {
+    langMenu.classList.toggle('hidden');
+  });
+
+  langOptions.forEach(option => {
+    option.addEventListener('click', () => {
+      langToggle.childNodes[0].textContent = option.textContent;
+      langMenu.classList.add('hidden');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!langToggle.contains(e.target) && !langMenu.contains(e.target)) {
+      langMenu.classList.add('hidden');
+    }
+  });
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.toggle('hidden');
+  });
+
+  // Mobile language buttons
+  document.querySelectorAll('.lang-option-mobile').forEach(btn => {
+    btn.addEventListener('click', () => {
+      langToggle.childNodes[0].textContent = btn.textContent;
+      mobileMenu.classList.add('hidden');
+    });
+  });
+</script>
+
+<script>
+  const track = document.getElementById('logoTrack');
+
+  function makeEndless() {
+    const originals = Array.from(track.children);
+    if (originals.length === 0) return;
+
+    // Reset to originals only
+    track.innerHTML = '';
+    originals.forEach(el => track.appendChild(el));
+
+    // Clone until the track is wide enough (works with 1 logo)
+    while (track.scrollWidth < window.innerWidth * 2) {
+      originals.forEach(el => {
+        track.appendChild(el.cloneNode(true));
+      });
+    }
+
+    // Duplicate once more for seamless looping
+    Array.from(track.children).forEach(el => {
+      track.appendChild(el.cloneNode(true));
+    });
+
+    // Auto speed (scales with logo count)
+    const duration = Math.max(20, track.children.length * 2.5);
+    track.style.animationDuration = duration + 's';
+  }
+
+  window.addEventListener('load', makeEndless);
+  window.addEventListener('resize', makeEndless);
+</script>
+
+
+</body>
+</html>
