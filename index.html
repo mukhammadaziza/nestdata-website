@@ -14,6 +14,10 @@
   
 
   <style>
+    html, body {
+  overflow-x: hidden;
+}
+
     * {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
@@ -520,6 +524,54 @@ section, header, footer {
   }
 }
 
+.team-card {
+  background: linear-gradient(180deg, rgba(30,41,59,.6), rgba(15,23,42,.9));
+  border: 1px solid #1e293b;
+  border-radius: 1rem;
+  padding: 2rem;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 60px rgba(0,0,0,.4);
+}
+
+.team-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+
+.team-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.team-card span {
+  display: block;
+  margin-top: .25rem;
+  color: #94a3b8;
+  font-size: .9rem;
+}
+
+.team-card p {
+  margin-top: .75rem;
+  color: #cbd5f5;
+  font-size: .95rem;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none; 
+  scrollbar-width: none;     
+}
+
   </style>
 </head>
 
@@ -539,13 +591,14 @@ section, header, footer {
     <div class="hidden md:flex items-center gap-6">
 
       <nav class="flex gap-8 text-sm text-slate-300 items-center">
-        <a href="#home" class="hover:text-white transition">Home</a>
-        <a href="#services" class="hover:text-white transition">Services</a>
-        <a href="#about-company" class="hover:text-white transition">Company</a>
-        <a href="#portfolio" class="hover:text-white transition">Portfolio</a>
-        <a href="#partners" class="hover:text-white transition">Partners</a>
-        <a href="#contact" class="hover:text-white transition">Contact</a>
+        <a href="#home" data-i18n="nav_home" class="hover:text-white transition">Home</a>
+        <a href="#services" data-i18n="nav_services" class="hover:text-white transition">Services</a>
+        <a href="#about-company" data-i18n="nav_company" class="hover:text-white transition">Company</a>
+        <a href="#team" data-i18n="nav_team" class="hover:text-white transition">Our Team</a>
+        <a href="#partners" data-i18n="nav_partners" class="hover:text-white transition">Partners</a>
+        <a href="#contact" data-i18n="nav_contact" class="hover:text-white transition">Contact</a>
       </nav>
+
 
       <!-- LANGUAGE SWITCHER (DESKTOP) -->
       <div class="relative">
@@ -565,6 +618,7 @@ section, header, footer {
           <button class="lang-option w-full px-4 py-2 text-left text-sm hover:bg-slate-800">EN</button>
           <button class="lang-option w-full px-4 py-2 text-left text-sm hover:bg-slate-800">RU</button>
           <button class="lang-option w-full px-4 py-2 text-left text-sm hover:bg-slate-800">UZ</button>
+          <button class="lang-option w-full px-4 py-2 text-left text-sm hover:bg-slate-800">JP</button>
         </div>
       </div>
 
@@ -587,12 +641,13 @@ section, header, footer {
     class="hidden md:hidden bg-slate-950 border-t border-slate-800">
 
     <nav class="px-6 py-6 flex flex-col gap-5 text-sm text-slate-300">
-      <a href="#home" class="hover:text-white">Home</a>
-      <a href="#services" class="hover:text-white">Services</a>
-      <a href="#about-company" class="hover:text-white">Company</a>
-      <a href="#portfolio" class="hover:text-white">Portfolio</a>
-      <a href="#partners" class="hover:text-white">Partners</a>
-      <a href="#contact" class="hover:text-white">Contact</a>
+      <a data-i18n="nav_home" href="#home" class="hover:text-white">Home</a>
+      <a data-i18n="nav_services" href="#services" class="hover:text-white">Services</a>
+      <a data-i18n="nav_company" href="#about-company" class="hover:text-white">Company</a>
+      <a data-i18n="nav_team" href="#portfolio" class="hover:text-white">Portfolio</a>
+      <a data-i18n="nav_partners" href="#partners" class="hover:text-white">Partners</a>
+      <a data-i18n="nav_contact" href="#contact" class="hover:text-white">Contact</a>
+
 
       <!-- LANGUAGE SWITCHER (MOBILE) -->
       <div class="pt-4 border-t border-slate-800">
@@ -600,6 +655,7 @@ section, header, footer {
           <button class="lang-option-mobile text-slate-300 hover:text-white">EN</button>
           <button class="lang-option-mobile text-slate-300 hover:text-white">RU</button>
           <button class="lang-option-mobile text-slate-300 hover:text-white">UZ</button>
+          <button class="lang-option-mobile text-slate-300 hover:text-white">JP</button>
         </div>
       </div>
     </nav>
@@ -632,28 +688,33 @@ section, header, footer {
     <!-- LEFT CONTENT -->
     <div class="scroll-animate">
       <h1 class="text-5xl md:text-6xl font-bold leading-tight">
-    Enterprise <br>
-    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+        <span data-i18n="hero_title_prefix">
+            Enterprise
+        </span>
+     <br>
+    <span data-i18n="hero_title_highlight_1" class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
       IT Solutions
     </span><br>
-    & Digital Engineering
+    <span data-i18n="hero_title_highlight_2">
+      & Digital Engineering
+    </span>
   </h1>
 
-      <p class="mt-6 text-lg text-slate-300 max-w-xl">
+      <p data-i18n="hero_subtitle" class="mt-6 text-lg text-slate-300 max-w-xl">
     We design, build, and scale secure enterprise systems, cloud platforms,
     and business-critical software that support long-term growth
     and operational excellence.
   </p>
 
       <div class="mt-10 flex gap-4">
-        <a href="#contact"
+        <a data-i18n="hero_btn_primary" href="#contact"
    class="px-6 py-3 md:px-8 md:py-4 rounded-full bg-gradient-to-r from-purple-500 to-cyan-400
           text-slate-900 text-sm md:text-base font-semibold transition hover:opacity-90">
 
           Get Started
         </a>
 
-        <a href="#services"
+        <a data-i18n="hero_btn_secondary" href="#services"
    class="px-6 py-3 md:px-8 md:py-4 rounded-full border border-slate-600
           text-slate-300 text-sm md:text-base hover:border-white transition">
 
@@ -797,12 +858,13 @@ section, header, footer {
 
     <!-- Title -->
     <div class="text-center mb-20 scroll-animate">
-      <h2 class="text-4xl md:text-5xl font-bold">
-        Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+      <h2 data-i18n="services_title" class="text-4xl md:text-5xl font-bold">
+        <span data-i18n="services_title_prefix">Our</span>
+         <span data-i18n="services_title_highlight" class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
           Services
         </span>
       </h2>
-      <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
+      <p data-i18n="services_subtitle" class="mt-4 text-slate-400 max-w-2xl mx-auto">
         Enterprise-grade engineering services designed to build, scale,
         and modernize complex digital systems.
       </p>
@@ -814,24 +876,24 @@ section, header, footer {
       <div class="service-card scroll-animate">
         <div class="card-inner">
           <div class="service-marker"></div>
-          <h3>Automation Systems</h3>
-          <p>Workflow and process automation for large-scale enterprise environments.</p>
+          <h3 data-i18n="service_1">Automation Systems</h3>
+          <p data-i18n="service_1_desc">Workflow and process automation for large-scale enterprise environments.</p>
         </div>
       </div>
 
       <div class="service-card scroll-animate">
         <div class="card-inner">
           <div class="service-marker"></div>
-          <h3>Machine Learning</h3>
-          <p>Predictive and intelligent systems built for production workloads.</p>
+          <h3 data-i18n="service_2" >Machine Learning</h3>
+          <p data-i18n="service_2_desc">Predictive and intelligent systems built for production workloads.</p>
         </div>
       </div>
 
       <div class="service-card scroll-animate">
         <div class="card-inner">
           <div class="service-marker"></div>
-          <h3>Cloud Platforms</h3>
-          <p>Cloud-native architectures optimized for scalability and resilience.</p>
+          <h3 data-i18n="service_3" >Cloud Platforms</h3>
+          <p data-i18n="service_3_desc" >Cloud-native architectures optimized for scalability and resilience.</p>
         </div>
       </div>
 
@@ -891,8 +953,8 @@ section, header, footer {
     <!-- SECTION HEADER (FULL WIDTH, CENTERED) -->
     <div class="md:col-span-2 text-center mb-6 scroll-animate">
       <h2 class="text-4xl md:text-5xl font-bold">
-        About
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+        <span data-i18n="about_title_prefix">About</span>
+        <span data-i18n="about_title_highlight" class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
           Company
         </span>
       </h2>
@@ -900,12 +962,12 @@ section, header, footer {
 
     <!-- LEFT: ABOUT TEXT -->
     <div class="scroll-animate">
-      <p class="text-lg leading-relaxed text-slate-300 mb-6">
+      <p data-i18n="about_text_1" class="text-lg leading-relaxed text-slate-300 mb-6">
         We are an enterprise IT solutions company focused on building
         scalable digital systems that support long-term business growth.
       </p>
 
-      <p class="text-slate-400 leading-relaxed mb-10">
+      <p data-i18n="about_text_2" class="text-slate-400 leading-relaxed mb-10">
         Our teams specialize in backend engineering, cloud-native platforms,
         and AI-driven systems. We combine strong technical expertise with
         predictable delivery to support mission-critical initiatives.
@@ -915,19 +977,19 @@ section, header, footer {
       <div class="grid grid-cols-2 gap-8">
         <div>
           <div class="text-3xl font-bold">10+</div>
-          <div class="text-sm text-slate-400 mt-1">Years experience</div>
+          <div data-i18n="years_experience" class="text-sm text-slate-400 mt-1">Years experience</div>
         </div>
         <div>
           <div class="text-3xl font-bold">150+</div>
-          <div class="text-sm text-slate-400 mt-1">Projects delivered</div>
+          <div data-i18n="projects_delivered" class="text-sm text-slate-400 mt-1">Projects delivered</div>
         </div>
         <div>
           <div class="text-3xl font-bold">12</div>
-          <div class="text-sm text-slate-400 mt-1">Countries</div>
+          <div data-i18n="countries" class="text-sm text-slate-400 mt-1">Countries</div>
         </div>
         <div>
           <div class="text-3xl font-bold">500+</div>
-          <div class="text-sm text-slate-400 mt-1">Engineers & experts</div>
+          <div data-i18n="about_company_engineers" class="text-sm text-slate-400 mt-1">Engineers & experts</div>
         </div>
       </div>
     </div>
@@ -936,29 +998,37 @@ section, header, footer {
     <div class="scroll-animate">
       <div class="border border-slate-800 rounded-2xl p-10 bg-slate-900/60 backdrop-blur">
 
-        <h3 class="text-xl font-semibold mb-6 text-slate-200">
+        <h3 data-i18n="how_we_work" class="text-xl font-semibold mb-6 text-slate-200">
           How We Work
         </h3>
 
         <ul class="space-y-4 text-slate-400 text-sm leading-relaxed">
           <li>
-            <strong class="text-slate-200">Enterprise-first mindset</strong><br>
-            Systems designed for scale, security, and longevity.
+            <strong data-i18n="how_work_1_title" class="text-slate-200">Enterprise-first mindset</strong><br>
+            <span data-i18n="how_work_2_desc">
+              Systems designed for scale, security, and longevity.
+            </span>
           </li>
 
           <li>
-            <strong class="text-slate-200">Strong engineering culture</strong><br>
-            Experienced teams with deep backend and cloud expertise.
+            <strong data-i18n="how_work_2_title" class="text-slate-200">Strong engineering culture</strong><br>
+            <span data-i18n="how_work_2_desc">
+              Experienced teams with deep backend and cloud expertise.
+            </span>
           </li>
 
           <li>
-            <strong class="text-slate-200">Predictable delivery</strong><br>
-            Transparent processes and reliable execution.
+            <strong data-i18n="how_work_3_title" class="text-slate-200">Predictable delivery</strong><br>
+            <span data-i18n="how_work_3_desc">
+              Transparent processes and reliable execution.
+            </span>
           </li>
 
           <li>
-            <strong class="text-slate-200">Long-term partnership</strong><br>
-            We evolve platforms together with our clients.
+            <strong data-i18n="how_work_4_title" class="text-slate-200">Long-term partnership</strong><br>
+            <span data-i18n="how_work_4_desc">
+              We evolve platforms together with our clients.
+            </span>
           </li>
         </ul>
 
@@ -998,12 +1068,14 @@ section, header, footer {
     <!-- SECTION HEADER (CENTERED) -->
     <div class="text-center mb-6 scroll-animate">
       <h2 class="text-4xl md:text-5xl font-bold">
-        Selected
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+        <span data-i18n="portfolio_title_prefix">
+          Selected
+        </span>
+        <span data-i18n="portfolio_title_highlight" class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
           Projects
         </span>
       </h2>
-      <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
+      <p data-i18n="portfolio_subtitle" class="mt-4 text-slate-400 max-w-2xl mx-auto">
         A snapshot of enterprise platforms and systems we’ve designed,
         built, and scaled for our clients.
       </p>
@@ -1015,65 +1087,211 @@ section, header, footer {
       <!-- PROJECT -->
       <div class="portfolio-card scroll-animate">
         <div class="portfolio-visual">
-          <span>AI PLATFORM</span>
+          <span data-i18n="project_1">AI PLATFORM</span>
         </div>
         <div class="portfolio-content">
-          <h3>Enterprise AI Platform</h3>
-          <p>
+          <h3 data-i18n="project_1_title">Enterprise AI Platform</h3>
+          <p data-i18n="project_1_desc">
             Designed and implemented a scalable AI platform processing
             millions of events daily with real-time analytics.
           </p>
-          <ul>
+          <!-- <ul>
             <li>Cloud-native architecture</li>
             <li>High-availability backend</li>
             <li>Security & compliance ready</li>
-          </ul>
+          </ul> -->
         </div>
       </div>
 
-      <!-- PROJECT -->
       <div class="portfolio-card scroll-animate">
-        <div class="portfolio-visual accent-2">
-          <span>SAAS CORE</span>
+        <div class="portfolio-visual">
+          <span data-i18n="project_1">AI PLATFORM</span>
         </div>
         <div class="portfolio-content">
-          <h3>SaaS Core System</h3>
-          <p>
-            Built a multi-tenant SaaS backend supporting global enterprise customers
-            with predictable performance.
+          <h3 data-i18n="project_1_title">Enterprise AI Platform</h3>
+          <p data-i18n="project_1_desc">
+            Designed and implemented a scalable AI platform processing
+            millions of events daily with real-time analytics.
           </p>
-          <ul>
-            <li>Multi-tenant design</li>
-            <li>API-first approach</li>
-            <li>Scalable data layer</li>
-          </ul>
+          <!-- <ul>
+            <li>Cloud-native architecture</li>
+            <li>High-availability backend</li>
+            <li>Security & compliance ready</li>
+          </ul> -->
         </div>
       </div>
 
-      <!-- PROJECT -->
       <div class="portfolio-card scroll-animate">
-        <div class="portfolio-visual accent-3">
-          <span>CLOUD MIGRATION</span>
+        <div class="portfolio-visual">
+          <span data-i18n="project_1">AI PLATFORM</span>
         </div>
         <div class="portfolio-content">
-          <h3>Cloud Transformation</h3>
-          <p>
-            Migrated legacy enterprise systems to a modern cloud-native
-            infrastructure with zero downtime.
+          <h3 data-i18n="project_1_title">Enterprise AI Platform</h3>
+          <p data-i18n="project_1_desc">
+            Designed and implemented a scalable AI platform processing
+            millions of events daily with real-time analytics.
           </p>
-          <ul>
-            <li>Legacy modernization</li>
-            <li>DevOps & automation</li>
-            <li>Improved system resilience</li>
-          </ul>
+          <!-- <ul>
+            <li>Cloud-native architecture</li>
+            <li>High-availability backend</li>
+            <li>Security & compliance ready</li>
+          </ul> -->
         </div>
       </div>
 
+      <div class="portfolio-card scroll-animate">
+        <div class="portfolio-visual">
+          <span data-i18n="project_1">AI PLATFORM</span>
+        </div>
+        <div class="portfolio-content">
+          <h3 data-i18n="project_1_title">Enterprise AI Platform</h3>
+          <p data-i18n="project_1_desc">
+            Designed and implemented a scalable AI platform processing
+            millions of events daily with real-time analytics.
+          </p>
+          <!-- <ul>
+            <li>Cloud-native architecture</li>
+            <li>High-availability backend</li>
+            <li>Security & compliance ready</li>
+          </ul> -->
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 
+<section id="team" class="relative py-20 bg-slate-950 border-t border-slate-800 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- SECTION HEADER -->
+    <div class="text-center mb-10 scroll-animate">
+      <h2 class="text-4xl md:text-5xl font-bold">
+        <span data-i18n="team_title_prefix">
+          Our
+        </span>
+        <span data-i18n="team_title_highlight" class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+          Team
+        </span>
+      </h2>
+      <p data-i18n="team_subtitle" class="mt-4 text-slate-400 max-w-2xl mx-auto">
+        Senior engineers, architects, and product leaders behind our platforms.
+      </p>
+    </div>
+
+    <!-- ARROWS -->
+    <button id="teamPrev"
+      class="absolute left-6 top-1/2 -translate-y-1/2 z-10 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 rounded-full p-3 transition">
+      ←
+    </button>
+
+    <button id="teamNext"
+      class="absolute right-6 top-1/2 -translate-y-1/2 z-10 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 rounded-full p-3 transition">
+      →
+    </button>
+
+
+    <!-- SLIDER -->
+     
+     
+    <div id="teamSlider"
+  class="flex gap-8 overflow-x-auto scroll-smooth no-scrollbar">
+
+      <!-- TEAM CARD -->
+       
+      <div class="team-card flex-shrink-0 w-[300px] scroll-animate">
+        <div class="team-avatar bg-gradient-to-br from-purple-500 to-cyan-500">
+          <img
+            src="ucell.svg"
+            alt="Alex Morgan"
+            class="w-full h-full rounded-full object-cover bg-slate-900"
+          />
+        </div>
+        <h3>Alex Morgan</h3>
+        <span data-i18n="team_1_position">Lead Architect</span>
+        <p data-i18n="team_1_responsibility">Designs scalable cloud-native systems for enterprise platforms.</p>
+      </div>
+
+      <div class="team-card flex-shrink-0 w-[300px] scroll-animate">
+        <div class="team-avatar bg-gradient-to-br from-purple-500 to-cyan-500">
+          
+        </div>
+        <h3>Alex Morgan</h3>
+        <span>Lead Architect</span>
+        <p>Designs scalable cloud-native systems for enterprise platforms.</p>
+      </div>
+
+      <div class="team-card flex-shrink-0 w-[300px] scroll-animate">
+        <div class="team-avatar bg-gradient-to-br from-purple-500 to-cyan-500">
+          
+        </div>
+        <h3>Alex Morgan</h3>
+        <span>Lead Architect</span>
+        <p>Designs scalable cloud-native systems for enterprise platforms.</p>
+      </div>
+
+      <div class="team-card flex-shrink-0 w-[300px] scroll-animate">
+        <div class="team-avatar bg-gradient-to-br from-purple-500 to-cyan-500">
+          
+        </div>
+        <h3>Alex Morgan</h3>
+        <span>Lead Architect</span>
+        <p>Designs scalable cloud-native systems for enterprise platforms.</p>
+      </div>
+
+      <div class="team-card flex-shrink-0 w-[300px] scroll-animate">
+        <div class="team-avatar bg-gradient-to-br from-purple-500 to-cyan-500">
+          
+        </div>
+        <h3>Alex Morgan</h3>
+        <span>Lead Architect</span>
+        <p>Designs scalable cloud-native systems for enterprise platforms.</p>
+      </div>
+
+      <div class="team-card flex-shrink-0 w-[300px] scroll-animate">
+        <div class="team-avatar bg-gradient-to-br from-purple-500 to-cyan-500">
+          
+        </div>
+        <h3>Alex Morgan</h3>
+        <span>Lead Architect</span>
+        <p>Designs scalable cloud-native systems for enterprise platforms.</p>
+      </div>
+
+      <div class="team-card flex-shrink-0 w-[300px] scroll-animate">
+        <div class="team-avatar bg-gradient-to-br from-purple-500 to-cyan-500">
+          
+        </div>
+        <h3>Alex Morgan</h3>
+        <span>Lead Architect</span>
+        <p>Designs scalable cloud-native systems for enterprise platforms.</p>
+      </div>
+
+      <div class="team-card flex-shrink-0 w-[300px] scroll-animate">
+        <div class="team-avatar bg-gradient-to-br from-purple-500 to-cyan-500">
+          
+        </div>
+        <h3>Alex Morgan</h3>
+        <span>Lead Architect</span>
+        <p>Designs scalable cloud-native systems for enterprise platforms.</p>
+      </div>
+
+      <div class="team-card flex-shrink-0 w-[300px] scroll-animate">
+        <div class="team-avatar bg-gradient-to-br from-purple-500 to-cyan-500">
+          <div class="team-avatar bg-gradient-to-br from-purple-500 to-cyan-500 p-[3px]">
+          <img
+            src="ucell.svg"
+            alt="Alex Morgan"
+            class="w-full h-full rounded-full object-cover bg-slate-900"
+          />
+        </div>
+        </div>
+        <h3>Alex Morgan</h3>
+        <span>Lead Architect</span>
+        <p>Designs scalable cloud-native systems for enterprise platforms.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- CLIENTS -->
 <section id="partners"
@@ -1083,13 +1301,13 @@ section, header, footer {
 
     <!-- SECTION HEADER -->
     <div class="text-center mb-16 scroll-animate">
-      <h2 class="text-4xl md:text-5xl font-bold">
+      <h2 data-i18n="partners_title_prefix" class="text-4xl md:text-5xl font-bold">
         Companies We
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
+        <span data-i18n="partners_title_highlight" class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">
           Work With
         </span>
       </h2>
-      <p class="mt-4 text-slate-400 max-w-2xl mx-auto">
+      <p data-i18n="partners_subtitle" class="mt-4 text-slate-400 max-w-2xl mx-auto">
         Trusted by enterprises, SaaS companies, and technology leaders across industries.
       </p>
     </div>
@@ -1116,21 +1334,30 @@ section, header, footer {
     <div class="testimonial-wrapper">
 
       <div class="testimonial active">
+        <span data-i18n="testimonial_1">
         “NestDataGroup delivered a highly reliable AI platform that scaled
         seamlessly with our enterprise workloads.”
-        <span>— CTO, Global SaaS Company</span>
+        </span>
+
+        <span data-i18n="testimonial_1_author">— CTO, Global SaaS Company</span>
       </div>
 
-      <div class="testimonial">
-        “Their engineering discipline and predictable delivery made them
-        a long-term technology partner for us.”
-        <span>— VP Engineering, FinTech Enterprise</span>
+      <div class="testimonial active">
+        <span data-i18n="testimonial_1">
+        “NestDataGroup delivered a highly reliable AI platform that scaled
+        seamlessly with our enterprise workloads.”
+        </span>
+
+        <span data-i18n="testimonial_1_author">— CTO, Global SaaS Company</span>
       </div>
 
-      <div class="testimonial">
-        “From cloud architecture to backend systems, the quality exceeded
-        enterprise expectations.”
-        <span>— Head of Technology, Fortune 500 Partner</span>
+      <div class="testimonial active">
+        <span data-i18n="testimonial_1">
+        “NestDataGroup delivered a highly reliable AI platform that scaled
+        seamlessly with our enterprise workloads.”
+        </span>
+
+        <span data-i18n="testimonial_1_author">— CTO, Global SaaS Company</span>
       </div>
 
     </div>
@@ -1145,18 +1372,14 @@ section, header, footer {
   </div>
 </section>
 
-
-
-
-
 <!-- CONTACT -->
 <section id="contact" class="bg-indigo-600/10 border-t border-slate-800">
   <div class="max-w-7xl mx-auto px-6 py-28 text-center scroll-animate">
-    <h2 class="text-4xl mb-6">Let’s Build Something Great</h2>
-    <p class="text-slate-300 mb-10">Tell us about your project.</p>
-    <a href="mailto:contact@yourcompany.com"
+    <h2 data-i18n="contact_title" class="text-4xl mb-6">Let’s Build Something Great</h2>
+    <p data-i18n="contact_subtitle" class="text-slate-300 mb-10">Tell us about your project.</p>
+    <a data-i18n="contact_btn_email" href="mailto:contact@yourcompany.com"
        class="px-10 py-4 bg-indigo-600 rounded-lg font-semibold hover:scale-105 transition">
-      Contact Us
+      Email Us
     </a>
   </div>
 </section>
@@ -1185,7 +1408,7 @@ section, header, footer {
     <!-- COMPANY -->
     <div class="scroll-animate">
       <h4 class="text-lg font-semibold mb-4">NestDataGroup</h4>
-      <p class="text-slate-400 text-sm leading-relaxed">
+      <p data-i18n="footer_desc" class="text-slate-400 text-sm leading-relaxed">
         Enterprise IT & AI solutions company delivering
         scalable platforms, backend systems, and cloud-native architectures.
       </p>
@@ -1193,7 +1416,7 @@ section, header, footer {
 
     <!-- ADDRESSES -->
     <div class="scroll-animate">
-      <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider text-slate-300">
+      <h4 data-i18n="footer_offices" class="text-sm font-semibold mb-4 uppercase tracking-wider text-slate-300">
         Offices
       </h4>
       <ul class="space-y-3 text-sm text-slate-400">
@@ -1212,7 +1435,7 @@ section, header, footer {
 
     <!-- CONTACT -->
     <div class="scroll-animate">
-      <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider text-slate-300">
+      <h4 data-i18n="footer_contact" class="text-sm font-semibold mb-4 uppercase tracking-wider text-slate-300">
         Contact
       </h4>
       <ul class="space-y-3 text-sm text-slate-400">
@@ -1239,7 +1462,7 @@ section, header, footer {
 
     <!-- SOCIAL -->
     <div class="scroll-animate">
-      <h4 class="text-sm font-semibold mb-4 uppercase tracking-wider text-slate-300">
+      <h4 data-i18n="footer_follow" class="text-sm font-semibold mb-4 uppercase tracking-wider text-slate-300">
         Follow Us
       </h4>
       <div class="flex flex-col gap-3 text-sm text-slate-400">
@@ -1254,7 +1477,7 @@ section, header, footer {
 
   <!-- BOTTOM BAR -->
   <div class="border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-6 py-6 text-center text-xs text-slate-500">
+    <div data-i18n="footer_copyright" class="max-w-7xl mx-auto px-6 py-6 text-center text-xs text-slate-500">
       © 2026 Nest Data Group. All rights reserved.
     </div>
   </div>
@@ -1500,6 +1723,457 @@ draw();
 
   window.addEventListener('load', makeEndless);
   window.addEventListener('resize', makeEndless);
+</script>
+
+<script>
+  const slider = document.getElementById("teamSlider");
+  const next = document.getElementById("teamNext");
+  const prev = document.getElementById("teamPrev");
+
+  const scrollAmount = 340;
+
+  next.addEventListener("click", () => {
+    slider.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  });
+
+  prev.addEventListener("click", () => {
+    slider.scrollBy({ left: -scrollAmount, behavior: "smooth" });
+  });
+</script>
+
+
+<script>
+const translations = {
+  en: {
+    /* NAV */
+    nav_home: "Home",
+    nav_services: "Services",
+    nav_company: "Company",
+    nav_portfolio: "Portfolio",
+    nav_team: "Our Team",
+    nav_partners: "Partners",
+    nav_contact: "Contact",
+
+    /* HERO */
+    hero_title_prefix: "Enterprise",
+    hero_title_highlight_1: "IT Solutions",
+    hero_title_highlight_2: "& Digital Engineering",
+    hero_subtitle:
+      "We design, build, and scale secure enterprise systems, cloud platforms, and business-critical software that support long-term growth and operational excellence.",
+    hero_btn_primary: "Get Started",
+    hero_btn_secondary: "Learn More",
+
+    /* SERVICES */
+    services_title_prefix: "Our",
+    services_title_highlight: "Services",
+    services_subtitle:
+      "Enterprise-grade engineering services designed to build, scale, and modernize complex digital systems.",
+
+    service_1: "Automation Systems",
+    service_1_desc:
+      "Workflow and process automation for large-scale enterprise environments.",
+
+    service_2: "Machine Learning",
+    service_2_desc:
+      "Predictive and intelligent systems built for production workloads.",
+
+    service_3: "Cloud Platforms",
+    service_3_desc:
+      "Cloud-native architectures optimized for scalability and resilience.",
+
+    service_4: "Enterprise Security",
+    service_4_desc:
+      "Security, compliance, and data protection by design.",
+
+    service_5: "Backend Engineering",
+    service_5_desc:
+      "High-performance backend systems for mission-critical platforms.",
+
+    service_architecture: "System Architecture",
+    service_architecture_desc:
+      "Enterprise-grade architecture for long-term platform evolution.",
+
+    service_data: "Data Platforms",
+    service_data_desc:
+      "Reliable data pipelines, analytics, and AI-ready infrastructures.",
+
+    service_support: "24/7 Support",
+    service_support_desc:
+      "Enterprise-level support with predictable response times.",
+
+    /* ABOUT */
+    about_title_prefix: "About",
+    about_title_highlight: "Company",
+    about_text_1:
+      "We are an enterprise IT solutions company focused on building scalable digital systems that support long-term business growth.",
+    about_text_2:
+      "Our teams specialize in backend engineering, cloud-native platforms, and AI-driven systems. We combine strong technical expertise with predictable delivery to support mission-critical initiatives.",
+    years_experience: "Years experience",
+    projects_delivered: "Projects delivered",
+    countries: "Countries",
+    about_company_engineers: "Engineers & experts",
+    
+    how_we_work: "How We Work",
+    how_work_1_title: "Enterprise-first mindset",
+    how_work_1_desc:
+      "Systems designed for scale, security, and longevity.",
+    how_work_2_title: "Strong engineering culture",
+    how_work_2_desc:
+      "Experienced teams with deep backend and cloud expertise.",
+    how_work_3_title: "Predictable delivery",
+    how_work_3_desc:
+      "Transparent processes and reliable execution.",
+    how_work_4_title: "Long-term partnership",
+    how_work_4_desc:
+      "We evolve platforms together with our clients.",
+
+    /* PORTFOLIO */
+    portfolio_title_prefix: "Selected",
+    portfolio_title_highlight: "Projects",
+    portfolio_subtitle:
+      "A snapshot of enterprise platforms and systems we’ve designed, built, and scaled for our clients.",
+
+    project_1: "AI PLATFORM",
+    project_1_tite: "Enterprise AI Platform",
+    project_1_desc: "Designed and implemented a scalable AI platform processing millions of events daily with real-time analytics",
+
+    project_2: "AI PLATFORM",
+    project_2_tite: "Enterprise AI Platform",
+    project_2_desc: "Designed and implemented a scalable AI platform processing millions of events daily with real-time analytics",
+
+    /* TEAM */
+    team_title_prefix: "Our",
+    team_title_highlight: "Team",
+    team_subtitle:
+      "Senior engineers, architects, and product leaders behind our platforms.",
+    team_1_postion: "Lead Architect",
+    team_1_responsibility: "Designs scalable cloud-native systems for enterprise platforms",
+    /* PARTNERS */
+    partners_title_prefix: "Companies We",
+    partners_title_highlight: "Work With",
+    partners_subtitle:
+      "Trusted by enterprises, SaaS companies, and technology leaders across industries.",
+
+    /*TESTIMONIALS*/
+    testimonial_1: "NestDataGroup delivered a highly reliable AI platform that scaled seamlessly with our enterprise workloads",
+    testimonial_1_author: "CTO, Global SaaS Company",
+    /* CONTACT */
+    contact_title: "Let’s Build Something Great",
+    contact_subtitle: "Tell us about your project.",
+    contact_btn_email: "Email Us",
+
+    /* FOOTER */
+    footer_desc:
+      "Enterprise IT & AI solutions company delivering scalable platforms, backend systems, and cloud-native architectures.",
+    footer_offices: "Offices",
+    footer_contact: "Contact",
+    footer_follow: "Follow Us",
+    footer_copyright: "© 2026 Nest Data Group. All rights reserved",
+  },
+
+  /* ===================== UZ ===================== */
+  uz: {
+  /* NAV */
+  nav_home: "Bosh sahifa",
+  nav_services: "Xizmatlar",
+  nav_company: "Kompaniya",
+  nav_portfolio: "Portfolio",
+  nav_team: "Jamoamiz",
+  nav_contact: "Bog‘lanish",
+
+  /* HERO */
+  hero_title_prefix: "Korporativ IT",
+  hero_title_highlight_1: "IT Yechimlar",
+  hero_title_highlight_2: "& Raqamli Muhandislik",
+  hero_subtitle:
+    "Biz uzoq muddatli o‘sishni ta’minlaydigan xavfsiz korporativ tizimlar, bulut platformalari va muhim biznes dasturlarini yaratamiz.",
+  hero_btn_primary: "Boshlash",
+  hero_btn_secondary: "Batafsil",
+
+  /* SERVICES */
+  services_title_prefix: "Bizning",
+  services_title_highlight: "Xizmatlar",
+  services_subtitle:
+    "Murakkab raqamli tizimlarni yaratish, kengaytirish va modernizatsiya qilish uchun mo‘ljallangan korporativ darajadagi muhandislik xizmatlari.",
+
+  service_1: "Avtomatlashtirish tizimlari",
+  service_1_desc:
+    "Katta korporativ muhitlar uchun ish jarayonlari va protsesslarni avtomatlashtirish.",
+
+  service_2: "Mashinali o‘rganish",
+  service_2_desc:
+    "Ishlab chiqarish muhitlari uchun aqlli va bashoratli tizimlar.",
+
+  service_3: "Bulut platformalari",
+  service_3_desc:
+    "Kengaytiriladigan va barqaror bulutli arxitekturalar.",
+
+  service_4: "Korporativ xavfsizlik",
+  service_4_desc:
+    "Xavfsizlik, muvofiqlik va ma’lumotlarni himoyalash dizayn orqali.",
+
+  service_5: "Backend muhandislik",
+  service_5_desc:
+    "Muhim platformalar uchun yuqori unumli backend tizimlar.",
+
+  service_architecture: "Tizim arxitekturasi",
+  service_architecture_desc:
+    "Uzoq muddatli rivojlanish uchun korporativ darajadagi arxitektura.",
+
+  service_data: "Ma’lumot platformalari",
+  service_data_desc:
+    "Ishonchli ma’lumot oqimlari, tahlil va AI-ga tayyor infratuzilmalar.",
+
+  service_support: "24/7 qo‘llab-quvvatlash",
+  service_support_desc:
+    "Oldindan bashorat qilinadigan javob vaqti bilan korporativ texnik yordam.",
+
+  /* ABOUT */
+  about_title_prefix: "Kompaniya",
+  about_title_highlight: "Haqida",
+  about_text_1:
+    "Biz uzoq muddatli biznes o‘sishini qo‘llab-quvvatlovchi kengaytiriladigan raqamli tizimlarni yaratishga ixtisoslashgan IT kompaniyamiz.",
+  about_text_2:
+    "Jamoalarimiz backend muhandisligi, bulutli platformalar va AI tizimlarida chuqur tajribaga ega.",
+  years_experience: "Yillik tajriba",
+  projects_delivered: "Topshirilgan loyihalar",
+  countries: "Mamlakatlar",
+  about_company_engineers: "Muhandislar va ekspertlar",
+
+  how_we_work: "Qanday ishlaymiz",
+  how_work_1_title: "Korporativ yondashuv",
+  how_work_1_desc:
+    "Masshtab, xavfsizlik va uzoq umr uchun yaratilgan tizimlar.",
+  how_work_2_title: "Kuchli muhandislik madaniyati",
+  how_work_2_desc:
+    "Backend va bulut sohalarida tajribali jamoalar.",
+  how_work_3_title: "Bashorat qilinadigan yetkazib berish",
+  how_work_3_desc:
+    "Shaffof jarayonlar va ishonchli bajarilish.",
+  how_work_4_title: "Uzoq muddatli hamkorlik",
+  how_work_4_desc:
+    "Platformalarni mijozlarimiz bilan birga rivojlantiramiz.",
+
+  /* PORTFOLIO */
+  portfolio_title_prefix: "Tanlangan",
+  portfolio_title_highlight: "Loyihalar",
+  portfolio_subtitle:
+    "Biz yaratgan, ishlab chiqqan va kengaytirgan korporativ platformalar va tizimlardan namunalar.",
+
+  project_1: "AI PLATFORMASI",
+  project_1_tite: "Korporativ AI Platforma",
+  project_1_desc:
+    "Kuniga millionlab hodisalarni real vaqt tahlili bilan qayta ishlovchi kengaytiriladigan AI platforma.",
+
+  project_2: "AI PLATFORMASI",
+  project_2_tite: "Korporativ AI Platforma",
+  project_2_desc:
+    "Real vaqt tahliliga ega yuqori unumli AI tizimi.",
+
+  /* TEAM */
+  team_title_prefix: "Bizning",
+  team_title_highlight: "Jamoa",
+  team_subtitle:
+    "Platformalarimiz ortida turgan yetakchi muhandislar va arxitektorlar.",
+  team_1_postion: "Bosh arxitektor",
+  team_1_responsibility:
+    "Korporativ platformalar uchun kengaytiriladigan bulut tizimlarini loyihalaydi.",
+
+  /* PARTNERS */
+  partners_title_prefix: "Biz ishlaydigan",
+  partners_title_highlight: "Kompaniyalar",
+  partners_subtitle:
+    "Turli sohalardagi yetakchi kompaniyalar tomonidan ishonch bildirilgan.",
+
+  /* TESTIMONIALS */
+  testimonial_1:
+    "NestDataGroup bizning korporativ yuklamalarimiz bilan mukammal ishlaydigan AI platformani yetkazib berdi.",
+  testimonial_1_author: "CTO, Global SaaS kompaniya",
+
+  /* CONTACT */
+  contact_title: "Keling, buyuk loyiha yarataylik",
+  contact_subtitle: "Loyihangiz haqida bizga aytib bering.",
+  contact_btn_email: "Email yuborish",
+
+  /* FOOTER */
+  footer_desc:
+    "Kengaytiriladigan platformalar, backend tizimlar va bulut arxitekturalarini yetkazib beruvchi IT va AI kompaniya.",
+  footer_offices: "Ofislar",
+  footer_contact: "Aloqa",
+  footer_follow: "Bizni kuzating",
+  footer_copyright:
+    "© 2026 Nest Data Group. Barcha huquqlar himoyalangan"
+},
+
+  /* ===================== RU ===================== */
+  ru: {
+  /* NAV */
+  nav_home: "Главная",
+  nav_services: "Услуги",
+  nav_company: "Компания",
+  nav_portfolio: "Портфолио",
+  nav_team: "Наша команда",
+  nav_contact: "Контакты",
+
+  /* HERO */
+  hero_title_prefix: "Корпоративные",
+  hero_title_highlight_1: "IT-решения",
+  hero_title_highlight_2: "& ифровая инженерия",
+  hero_subtitle:
+    "Мы проектируем, разрабатываем и масштабируем защищённые корпоративные системы, облачные платформы и критически важное ПО.",
+  hero_btn_primary: "Начать",
+  hero_btn_secondary: "Подробнее",
+
+  /* SERVICES */
+  services_title_prefix: "Наши",
+  services_title_highlight: "Услуги",
+  services_subtitle:
+    "Инженерные услуги корпоративного уровня для создания, масштабирования и модернизации цифровых систем.",
+
+  service_1: "Системы автоматизации",
+  service_1_desc:
+    "Автоматизация процессов и рабочих потоков для корпоративных сред.",
+
+  service_2: "Машинное обучение",
+  service_2_desc:
+    "Интеллектуальные и предиктивные системы для производственных нагрузок.",
+
+  service_3: "Облачные платформы",
+  service_3_desc:
+    "Масштабируемые и отказоустойчивые облачные архитектуры.",
+
+  service_4: "Корпоративная безопасность",
+  service_4_desc:
+    "Безопасность, соответствие требованиям и защита данных по умолчанию.",
+
+  service_5: "Backend-разработка",
+  service_5_desc:
+    "Высокопроизводительные backend-системы для критически важных платформ.",
+
+  service_architecture: "Архитектура систем",
+  service_architecture_desc:
+    "Корпоративная архитектура для долгосрочного развития платформ.",
+
+  service_data: "Платформы данных",
+  service_data_desc:
+    "Надёжные пайплайны данных, аналитика и AI-готовая инфраструктура.",
+
+  service_support: "Поддержка 24/7",
+  service_support_desc:
+    "Корпоративная поддержка с предсказуемым временем отклика.",
+
+  /* ABOUT */
+  about_title_prefix: "О",
+  about_title_highlight: "Компании",
+  about_text_1:
+    "Мы — компания, предоставляющая корпоративные IT-решения и создающая масштабируемые цифровые системы.",
+  about_text_2:
+    "Наши команды обладают глубокой экспертизой в backend-разработке, облачных платформах и AI-системах.",
+  years_experience: "Лет опыта",
+  projects_delivered: "Реализованных проектов",
+  countries: "Стран",
+  about_company_engineers: "Инженеров и экспертов",
+
+  how_we_work: "Как мы работаем",
+  how_work_1_title: "Корпоративный подход",
+  how_work_1_desc:
+    "Системы, созданные для масштаба, безопасности и надёжности.",
+  how_work_2_title: "Сильная инженерная культура",
+  how_work_2_desc:
+    "Опытные команды с глубокой экспертизой.",
+  how_work_3_title: "Предсказуемая поставка",
+  how_work_3_desc:
+    "Прозрачные процессы и надёжное исполнение.",
+  how_work_4_title: "Долгосрочное партнёрство",
+  how_work_4_desc:
+    "Мы развиваем платформы вместе с клиентами.",
+
+  /* PORTFOLIO */
+  portfolio_title_prefix: "Избранные",
+  portfolio_title_highlight: "Проекты",
+  portfolio_subtitle:
+    "Примеры корпоративных платформ и систем, которые мы разработали и масштабировали.",
+
+  project_1: "AI ПЛАТФОРМА",
+  project_1_tite: "Корпоративная AI-платформа",
+  project_1_desc:
+    "Масштабируемая AI-платформа, обрабатывающая миллионы событий в реальном времени.",
+
+  project_2: "AI ПЛАТФОРМА",
+  project_2_tite: "Корпоративная AI-платформа",
+  project_2_desc:
+    "Высоконагруженная AI-система с аналитикой в реальном времени.",
+
+  /* TEAM */
+  team_title_prefix: "Наша",
+  team_title_highlight: "Команда",
+  team_subtitle:
+    "Ведущие инженеры, архитекторы и лидеры продуктов.",
+  team_1_postion: "Главный архитектор",
+  team_1_responsibility:
+    "Проектирует масштабируемые облачные системы для корпоративных платформ.",
+
+  /* PARTNERS */
+  partners_title_prefix: "Компании, с",
+  partners_title_highlight: "которыми мы работаем",
+  partners_subtitle:
+    "Нам доверяют ведущие компании и технологические лидеры.",
+
+  /* TESTIMONIALS */
+  testimonial_1:
+    "NestDataGroup поставила надёжную AI-платформу, идеально масштабируемую под наши нагрузки.",
+  testimonial_1_author: "CTO, глобальная SaaS-компания",
+
+  /* CONTACT */
+  contact_title: "Давайте создадим что-то великое",
+  contact_subtitle: "Расскажите нам о вашем проекте.",
+  contact_btn_email: "Написать нам",
+
+  /* FOOTER */
+  footer_desc:
+    "Компания в области IT и AI, создающая масштабируемые платформы и облачные архитектуры.",
+  footer_offices: "Офисы",
+  footer_contact: "Контакты",
+  footer_follow: "Мы в соцсетях",
+  footer_copyright:
+    "© 2026 Nest Data Group. Все права защищены"
+}
+
+};
+</script>
+
+<script>
+function setLanguage(lang) {
+  localStorage.setItem("lang", lang);
+  langToggle.childNodes[0].textContent = lang.toUpperCase();
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+}
+
+// Desktop
+document.querySelectorAll(".lang-option").forEach(btn => {
+  btn.addEventListener("click", () => {
+    setLanguage(btn.textContent.toLowerCase());
+  });
+});
+
+// Mobile
+document.querySelectorAll(".lang-option-mobile").forEach(btn => {
+  btn.addEventListener("click", () => {
+    setLanguage(btn.textContent.toLowerCase());
+  });
+});
+
+// Load saved language
+document.addEventListener("DOMContentLoaded", () => {
+  const savedLang = localStorage.getItem("lang") || "en";
+  setLanguage(savedLang);
+});
 </script>
 
 
